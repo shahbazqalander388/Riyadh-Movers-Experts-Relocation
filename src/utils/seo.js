@@ -6,7 +6,7 @@ export function updateSEO({
   title,
   description,
   canonicalPath = '',
-  image = '/images/real-9.jpg',
+  image = '/images/logo.jpg',
   lang = 'en',
   schema = null,
   breadcrumbs = null,

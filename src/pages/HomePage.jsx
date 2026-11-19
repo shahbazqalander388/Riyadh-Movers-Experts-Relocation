@@ -132,105 +132,83 @@ export default function HomePage() {
       <SEOHead
         title={t.seo.home.title}
         description={t.seo.home.description}
-        image={images.hero}
+        image={images.logo}
         schema={homeFaqSchema}
       />
 
       {/* 1. HERO SECTION */}
-      <section id="home" className="relative bg-gradient-to-b from-brand-navy-dark via-brand-navy to-slate-900 text-white overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
+      <section id="home" className="relative bg-gradient-to-b from-brand-navy-dark via-brand-navy to-slate-900 text-white overflow-hidden pt-14 pb-20 lg:pt-20 lg:pb-28">
         {/* Subtle background glow */}
         <div className="absolute top-0 end-0 w-96 h-96 bg-brand-gold/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 start-0 w-80 h-80 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            {/* Left Content (7 cols) */}
-            <div className="lg:col-span-7 space-y-6 text-center lg:text-start">
-              {/* Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-brand-gold-light text-xs sm:text-sm font-semibold backdrop-blur-sm">
-                <MapPin className="w-4 h-4 text-brand-gold shrink-0" />
-                <span>{t.hero.badge}</span>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-brand-gold-light text-xs sm:text-sm font-semibold backdrop-blur-sm">
+            <MapPin className="w-4 h-4 text-brand-gold shrink-0" />
+            <span>{t.hero.badge}</span>
+          </div>
+
+          {/* Main Headline */}
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15] max-w-4xl mx-auto">
+            {t.hero.title}
+          </h1>
+
+          {/* Supporting Text */}
+          <p className="text-base sm:text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed">
+            {t.hero.description}
+          </p>
+
+          {/* Feature Highlights */}
+          <div className="pt-2 flex flex-wrap justify-center gap-x-6 gap-y-2.5 text-xs sm:text-sm text-slate-200">
+            {t.hero.features.map((feat, idx) => (
+              <div key={idx} className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-brand-gold shrink-0" />
+                <span>{feat}</span>
               </div>
+            ))}
+          </div>
 
-              {/* Main Headline */}
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15]">
-                {t.hero.title}
-              </h1>
+          {/* Hero Action Buttons */}
+          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+            <WhatsAppButton
+              label={t.hero.whatsappCta}
+              size="lg"
+              className="w-full sm:w-auto"
+            />
 
-              {/* Supporting Text */}
-              <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                {t.hero.description}
-              </p>
+            <CallButton
+              label={t.hero.callCta}
+              size="lg"
+              variant="white"
+              className="w-full sm:w-auto"
+            />
+          </div>
 
-              {/* Feature Highlights */}
-              <div className="pt-2 flex flex-wrap justify-center lg:justify-start gap-x-5 gap-y-2.5 text-xs sm:text-sm text-slate-200">
-                {t.hero.features.map((feat, idx) => (
-                  <div key={idx} className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-brand-gold shrink-0" />
-                    <span>{feat}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Hero Action Buttons */}
-              <div className="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
-                <WhatsAppButton
-                  label={t.hero.whatsappCta}
-                  size="lg"
-                  className="w-full sm:w-auto"
-                />
-
-                <CallButton
-                  label={t.hero.callCta}
-                  size="lg"
-                  variant="white"
-                  className="w-full sm:w-auto"
-                />
-              </div>
-            </div>
-
-            {/* Right Hero Image (5 cols) */}
-            <div className="lg:col-span-5">
-              <div className="relative mx-auto max-w-lg lg:max-w-none">
-                {/* Decorative border frame */}
-                <div className="absolute -inset-1.5 bg-gradient-to-tr from-brand-gold to-sky-400/50 rounded-3xl blur opacity-30 group-hover:opacity-100 transition duration-1000 group-hover:duration-200" />
-
-                <div className="relative rounded-2xl overflow-hidden bg-slate-900 shadow-2xl border border-white/10 aspect-[16/10] sm:aspect-[4/3] flex items-center justify-center p-1 sm:p-2">
-                  <img
-                    src={images.hero}
-                    alt={isArabic ? 'شركة نقل عفش بالرياض - دينا نقل أثاث تابعة لخبراء الرياض لنقل العفش على طريق الملك فهد' : 'Professional Movers in Riyadh - Riyadh Movers Experts truck on King Fahd Road with Riyadh skyline'}
-                    className="w-full h-full object-contain sm:object-cover rounded-xl"
-                    loading="eager"
-                    fetchPriority="high"
-                    decoding="async"
-                  />
-
-                  {/* Floating Trust Pill */}
-                  <div className="hidden sm:flex absolute bottom-4 start-4 end-4 bg-brand-navy/90 backdrop-blur-md p-3.5 rounded-xl border border-white/10 shadow-lg items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-lg bg-brand-gold flex items-center justify-center text-white shrink-0">
-                        <Truck className="w-4 h-4" />
-                      </div>
-                      <div className="text-start">
-                        <span className="block text-xs font-bold text-white">
-                          {isArabic ? 'جاهزون لخدمتك في الرياض' : 'Ready in Riyadh 24/7'}
-                        </span>
-                        <span className="block text-[11px] text-brand-gold-light" dir="ltr">
-                          {companyInfo.phone}
-                        </span>
-                      </div>
-                    </div>
-
-                    <a
-                      href={companyInfo.phoneCallUrl}
-                      className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors"
-                      aria-label="Call Now"
-                    >
-                      <PhoneCall className="w-4 h-4 text-brand-gold" />
-                    </a>
-                  </div>
+          {/* Trust & Instant Contact Bar */}
+          <div className="pt-6 max-w-2xl mx-auto">
+            <div className="bg-white/5 border border-white/15 backdrop-blur-md rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+              <div className="flex items-center gap-3 text-start">
+                <div className="w-11 h-11 rounded-xl bg-brand-gold/20 border border-brand-gold/30 text-brand-gold flex items-center justify-center shrink-0">
+                  <Truck className="w-5 h-5" />
+                </div>
+                <div>
+                  <span className="block text-sm font-bold text-white">
+                    {isArabic ? 'جاهزون لخدمتك في جميع أحياء الرياض 24/7' : 'Ready to Serve You Across All Riyadh Districts 24/7'}
+                  </span>
+                  <span className="block text-xs text-brand-gold-light mt-0.5" dir="ltr">
+                    {companyInfo.phone}
+                  </span>
                 </div>
               </div>
+
+              <a
+                href={companyInfo.phoneCallUrl}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-gold hover:bg-brand-gold-dark text-slate-900 font-bold text-xs sm:text-sm shadow-md transition-all shrink-0"
+              >
+                <PhoneCall className="w-4 h-4" />
+                <span>{t.nav.callNow}</span>
+              </a>
             </div>
           </div>
         </div>
