@@ -1,20 +1,21 @@
 /**
  * Real Company Images for Riyadh Movers & Experts
+ * All photos are 100% genuine relocation, packing, and furniture handling jobs.
  */
 export const images = {
-  hero: '/images/real-9.jpg', // King Fahd Road with Riyadh Towers & Moving Truck
-  about: '/images/real-11.jpg', // Two Dina moving trucks
-  servicesBanner: '/images/real-5.jpg', // Riyadh Movers KSA truck
+  hero: '/images/gallery/gallery-7.jpg', // Real luxury villa majlis relocation in Riyadh
+  about: '/images/gallery/gallery-2.jpg', // Professional moving crew carefully wrapping master bedroom suite
+  servicesBanner: '/images/gallery/gallery-7.jpg', // Luxury villa moving and packing
   logo: '/images/logo.jpg', // Official logo with Riyadh skyline & moving truck
   services: {
-    house: '/images/real-10.jpg', // Professional Home Shifting
-    villa: '/images/real-3.jpg', // Villa moving with sofa & boxes
-    apartment: '/images/real-6.jpg', // Mitsubishi Dina & Hilux pickup
-    office: '/images/real-2.jpg', // House and Office Shifting
-    furniture: '/images/real-8.jpg', // Toyota Hilux packed with furniture
-    packing: '/images/real-1.jpg', // Packing & ramp loading
-    loading: '/images/real-4.jpg', // Loading truck with dolly & boxes
-    local: '/images/real-5.jpg', // Moving truck in Riyadh
+    house: '/images/gallery/gallery-17.jpg', // Real residential room packing with mattress and fragile-labeled cartons
+    villa: '/images/gallery/gallery-7.jpg', // Real luxury villa majlis & salon furniture moving
+    apartment: '/images/gallery/gallery-16.jpg', // Real building corridor with wrapped appliances for elevator transit
+    office: '/images/gallery/gallery-18.jpg', // Real corporate office workstations, cabinets & drawer units
+    furniture: '/images/gallery/gallery-4.jpg', // Real living room sofa wrapped in stretch film with edge guards
+    packing: '/images/gallery/gallery-3.jpg', // Real fragile china, glassware, and dishes bubble-wrapped in boxes
+    loading: '/images/gallery/gallery-9.jpg', // Real bubble-wrapped appliances and panels staged for truck loading
+    local: '/images/gallery/gallery-11.jpg', // Real heavy-duty 5-ply moving boxes stacked for Riyadh district delivery
   },
   gallery: [
     {
@@ -166,47 +167,47 @@ export const images = {
 
 export const serviceAlts = {
   'house-moving': {
-    en: 'Professional house movers in Riyadh - safe residential furniture relocation',
-    ar: 'خدمات نقل أثاث المنازل في الرياض - نقل عفش سكني آمن',
+    en: 'Professional house movers in Riyadh - real residential packing and mattress protection',
+    ar: 'خدمات نقل أثاث المنازل في الرياض - تغليف المراتب والكراتين باحترافية',
   },
   'villa-moving': {
-    en: 'Villa moving services in Riyadh - multi-room luxury furniture transport',
-    ar: 'خدمات نقل الفلل والقصور بالرياض - دينا نقل عفش مجهزة',
+    en: 'Villa moving services in Riyadh - luxury villa salon and majlis furniture relocation',
+    ar: 'خدمات نقل الفلل والقصور بالرياض - تغليف أثاث الصوالين والمجالس الفخمة',
   },
   'apartment-moving': {
-    en: 'Apartment movers in Riyadh - elevator and staircase furniture relocation',
-    ar: 'نقل أثاث الشقق في الرياض - نقل وتنزيل العفش بحذر عبر المصاعد',
+    en: 'Apartment movers in Riyadh - elevator corridor logistics and appliance moving',
+    ar: 'نقل أثاث الشقق في الرياض - نقل الأجهزة والكراتين عبر المصاعد والممرات',
   },
   'office-moving': {
-    en: 'Office movers in Riyadh - commercial relocation and corporate shifting',
-    ar: 'نقل مكاتب وشركات في الرياض - نقل مكاتب وتجهيزات احترافي',
+    en: 'Office movers in Riyadh - corporate workstations, drawers, and partition relocation',
+    ar: 'نقل مكاتب وشركات في الرياض - نقل وتغليف وحدات المكاتب وقواطع العمل',
   },
   'furniture-moving': {
-    en: 'Furniture movers in Riyadh - careful furniture disassembly and assembly',
-    ar: 'نقل وتفكيك وتركيب الأثاث بالرياض - نجارين فك وتركيب غرف النوم',
+    en: 'Furniture movers in Riyadh - multi-layer sofa wrap and corner edge protection',
+    ar: 'نقل وحماية الأثاث بالرياض - تغليف الكنب بأغشية النايلون مع حماية الزوايا',
   },
   'packing-unpacking': {
-    en: 'Packing and moving services in Riyadh - bubble wrap and carton packing',
-    ar: 'خدمات التغليف ونقل العفش بالرياض - كراتين وبابلز لحماية الأثاث',
+    en: 'Packing and moving services in Riyadh - premium bubble wrap protection for glassware and china',
+    ar: 'خدمات التغليف ونقل العفش بالرياض - تغليف الأواني والزجاج بالبابلز الهوائي ضد الكسر',
   },
   'loading-unloading': {
-    en: 'Loading and unloading services in Riyadh - secure truck freight handling',
-    ar: 'تحميل وتنزيل العفش بالرياض - عمالة نقل أثاث مدربة مع عربات ترولي',
+    en: 'Loading and unloading services in Riyadh - staging wrapped appliances for careful truck loading',
+    ar: 'تحميل وتنزيل العفش بالرياض - تجهيز الأجهزة المغلفة عند المدخل للتحميل الآمن',
   },
   'local-moving': {
-    en: 'Local moving company in Riyadh - moving trucks serving all Riyadh neighborhoods',
-    ar: 'دينا نقل عفش بالرياض - خدمة نقل أثاث لكافة أحياء ومناطق الرياض',
+    en: 'Local moving company in Riyadh - heavy-duty 5-ply cartons for swift district relocation',
+    ar: 'دينا نقل عفش بالرياض - كراتين مقواة 5 طبقات لنقل وتأمين العفش بين أحياء الرياض',
   },
 };
 
 export const coreAlts = {
   hero: {
-    en: 'Professional movers in Riyadh - Riyadh Movers Experts truck on King Fahd Road with Riyadh skyline',
-    ar: 'شركة نقل عفش بالرياض - دينا نقل أثاث تابعة لخبراء الرياض لنقل العفش على طريق الملك فهد',
+    en: 'Professional movers in Riyadh - luxury villa salon and furniture relocation in Riyadh',
+    ar: 'شركة نقل عفش بالرياض - تغليف ونقل أثاث الصوالين والمجالس الفخمة بالرياض',
   },
   about: {
-    en: 'Riyadh Movers Experts - reliable moving company with fleet of enclosed trucks in Riyadh',
-    ar: 'أسطول شاحنات دينا مغلقة لنقل وتغليف الأثاث بالرياض - خبراء نقل وتغليف الأثاث',
+    en: 'Riyadh Movers Experts - dedicated professional moving team handling furniture with care',
+    ar: 'فريق عمل شركة خبراء الرياض لنقل وتغليف الأثاث المنزلي والمكتبي',
   },
   logo: {
     en: 'Riyadh Movers Experts - Professional Moving Company in Riyadh Logo',

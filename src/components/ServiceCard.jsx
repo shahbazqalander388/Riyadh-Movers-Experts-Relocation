@@ -15,16 +15,16 @@ export default function ServiceCard({
 
   return (
     <div className="group bg-white rounded-2xl border border-slate-200/80 hover:border-brand-gold/40 shadow-card-soft hover:shadow-card-hover transition-all duration-300 flex flex-col overflow-hidden">
-      {/* Image / Graphic Container */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900 flex items-center justify-center p-1.5 sm:p-2">
+      {/* Image Container */}
+      <div className="relative aspect-[16/10] sm:aspect-[4/3] w-full overflow-hidden bg-slate-900 flex items-center justify-center">
         <img
           src={imageSrc}
           alt={altText}
           loading="lazy"
           decoding="async"
-          className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 rounded-lg"
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-40 group-hover:opacity-20 transition-opacity pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent pointer-events-none" />
         <span className="absolute bottom-3 start-3 bg-brand-navy/90 backdrop-blur-sm text-white text-xs font-semibold px-2.5 py-1 rounded-lg border border-white/10 shadow-sm">
           {service.title}
         </span>

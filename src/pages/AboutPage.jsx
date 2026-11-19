@@ -62,11 +62,11 @@ export default function AboutPage() {
         {/* Two-column Philosophy & Safe Handling */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
           {/* Visual Container */}
-          <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-card-soft bg-slate-900 aspect-[16/10] sm:aspect-[4/3] flex items-center justify-center p-2">
+          <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-card-soft bg-slate-900 aspect-[16/10] sm:aspect-[4/3] flex items-center justify-center">
             <img
               src={images.about}
-              alt={isArabic ? 'أسطول شاحنات دينا مغلقة لنقل وتغليف الأثاث بالرياض - خبراء نقل وتغليف الأثاث' : 'Riyadh Movers Experts - reliable moving company with fleet of enclosed trucks in Riyadh'}
-              className="w-full h-full object-contain rounded-xl"
+              alt={isArabic ? 'فريق عمل شركة خبراء الرياض لنقل وتغليف الأثاث المنزلي والمكتبي' : 'Riyadh Movers Experts - dedicated professional moving team handling furniture with care'}
+              className="w-full h-full object-cover rounded-2xl"
               loading="lazy"
               decoding="async"
             />
