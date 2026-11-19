@@ -73,6 +73,11 @@ export default function GalleryModal({
       >
         <img
           src={currentItem.src}
+          onError={(e) => {
+            if (currentItem.localSrc && e.currentTarget.src !== currentItem.localSrc) {
+              e.currentTarget.src = currentItem.localSrc;
+            }
+          }}
           alt={title}
           className="max-h-[70vh] w-auto max-w-full rounded-xl object-contain shadow-2xl border border-white/10"
         />

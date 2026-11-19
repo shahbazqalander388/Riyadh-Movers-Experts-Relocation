@@ -114,6 +114,11 @@ export default function GalleryPage() {
               >
                 <img
                   src={item.src}
+                  onError={(e) => {
+                    if (item.localSrc && e.currentTarget.src !== item.localSrc) {
+                      e.currentTarget.src = item.localSrc;
+                    }
+                  }}
                   alt={title}
                   loading="lazy"
                   decoding="async"

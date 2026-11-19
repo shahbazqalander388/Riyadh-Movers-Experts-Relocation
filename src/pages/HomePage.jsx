@@ -412,6 +412,11 @@ export default function HomePage() {
               >
                 <img
                   src={item.src}
+                  onError={(e) => {
+                    if (item.localSrc && e.currentTarget.src !== item.localSrc) {
+                      e.currentTarget.src = item.localSrc;
+                    }
+                  }}
                   alt={isArabic ? item.altAr : item.altEn}
                   loading="lazy"
                   className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 rounded-lg"
