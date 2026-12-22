@@ -4,6 +4,7 @@
  */
 
 import { SITE_URL, DEFAULT_OG_IMAGE, DEFAULT_LOGO_URL } from '../utils/i18nRouting.js';
+import { ADDITIONAL_RIYADH_AREA_NAMES } from '../data/riyadhAllNeighborhoods.js';
 
 export const BUSINESS = {
   nameEn: 'Riyadh Movers Experts',
@@ -95,6 +96,10 @@ export const RIYADH_AREAS_SERVED = [
   { '@type': 'AdministrativeArea', name: 'Dhahrat Laban' },
   { '@type': 'AdministrativeArea', name: 'Al Shifa' },
   { '@type': 'AdministrativeArea', name: 'Al Aziziyah' },
+  ...ADDITIONAL_RIYADH_AREA_NAMES.map((name) => ({
+    '@type': 'AdministrativeArea',
+    name,
+  })),
 ];
 
 export function buildWebSiteSchema() {

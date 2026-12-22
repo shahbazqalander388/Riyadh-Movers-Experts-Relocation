@@ -26,6 +26,7 @@ import FAQAccordion from '../components/FAQAccordion';
 import SEOHead from '../components/SEOHead';
 import WhatsAppButton from '../components/WhatsAppButton';
 import CallButton from '../components/CallButton';
+import AllRiyadhNeighborhoods from '../components/AllRiyadhNeighborhoods';
 
 export default function HomePage() {
   const { t, isArabic, getLocalizedPath } = useLanguage();
@@ -460,6 +461,8 @@ export default function HomePage() {
               <ArrowIcon className="w-4 h-4" />
             </Link>
           </div>
+
+          <AllRiyadhNeighborhoods className="mt-12" />
         </div>
       </section>
 

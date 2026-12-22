@@ -3,6 +3,7 @@ import { MapPin, Truck, Clock, ArrowRight, ArrowLeft, ShieldCheck, ChevronRight 
 import { useLanguage } from '../hooks/useLanguage';
 import { riyadhDistricts as districtsList, districtsByZone } from '../data/riyadhDistricts';
 import RiyadhDistrictLinks from '../components/RiyadhDistrictLinks';
+import AllRiyadhNeighborhoods from '../components/AllRiyadhNeighborhoods';
 import { companyInfo } from '../data/companyInfo';
 import { images } from '../data/images';
 import Breadcrumbs from '../components/Breadcrumbs';
@@ -109,6 +110,9 @@ export default function DistrictsDirectoryPage() {
 
         {/* Bilingual Zone-Grouped Internal Links for All 18 Riyadh Districts */}
         <RiyadhDistrictLinks className="mb-14" />
+
+        {/* Complete 85+ Riyadh Neighborhoods Directory (EN / AR / UR) */}
+        <AllRiyadhNeighborhoods className="mb-14" />
 
         {/* Bottom Fast Booking Support */}
         <div className="bg-gradient-to-r from-brand-navy-dark via-brand-navy to-slate-900 rounded-3xl p-8 sm:p-10 text-white text-center space-y-5 shadow-xl">
