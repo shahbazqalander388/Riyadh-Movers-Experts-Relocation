@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, Clock, Truck, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import { companyInfo } from '../data/companyInfo';
-import { districtsList } from '../data/districtsData';
+import { riyadhDistricts as districtsList } from '../data/riyadhDistricts';
 
 export default function Footer() {
   const { t, isArabic, getLocalizedPath } = useLanguage();
@@ -15,6 +15,10 @@ export default function Footer() {
     { to: getLocalizedPath('/districts'), label: isArabic ? 'أحياء الرياض' : 'Districts' },
     { to: getLocalizedPath('/gallery'), label: t.nav.gallery },
     { to: getLocalizedPath('/faq'), label: t.nav.faq },
+    { to: getLocalizedPath('/process'), label: isArabic ? 'خطوات النقل' : 'Process' },
+    { to: getLocalizedPath('/why-choose-us'), label: isArabic ? 'لماذا تختارنا' : 'Why Choose Us' },
+    { to: getLocalizedPath('/testimonials'), label: isArabic ? 'آراء العملاء' : 'Testimonials' },
+    { to: getLocalizedPath('/reviews'), label: isArabic ? 'تقييمات الخدمة' : 'Reviews' },
     { to: getLocalizedPath('/contact'), label: t.nav.contact },
   ];
 

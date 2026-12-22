@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { MapPin, Truck, Clock, ArrowRight, ArrowLeft, ShieldCheck, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
-import { districtsList } from '../data/districtsData';
+import { riyadhDistricts as districtsList, districtsByZone } from '../data/riyadhDistricts';
+import RiyadhDistrictLinks from '../components/RiyadhDistrictLinks';
 import { companyInfo } from '../data/companyInfo';
 import { images } from '../data/images';
 import Breadcrumbs from '../components/Breadcrumbs';
@@ -20,24 +21,12 @@ export default function DistrictsDirectoryPage() {
     { name: isArabic ? 'أحياء الرياض' : 'Riyadh Districts', url: isArabic ? '/ar/districts' : '/districts' },
   ];
 
-  // Group districts by zone for clean presentation
-  const zones = [
-    {
-      id: 'north',
-      title: isArabic ? 'أحياء شمال الرياض' : 'North Riyadh Districts',
-      items: districtsList.filter((d) => d.zone.en.includes('North')),
-    },
-    {
-      id: 'central',
-      title: isArabic ? 'أحياء وسط الرياض' : 'Central Riyadh Districts',
-      items: districtsList.filter((d) => d.zone.en.includes('Central')),
-    },
-    {
-      id: 'east',
-      title: isArabic ? 'أحياء شرق الرياض' : 'East Riyadh Districts',
-      items: districtsList.filter((d) => d.zone.en.includes('East')),
-    },
-  ];
+  // Group all 18 districts by zone (North, East, Central & West, South)
+  const zones = districtsByZone.map((z) => ({
+    id: z.id,
+    title: z.label[currentLang] || z.label.en,
+    items: z.districts,
+  }));
 
   return (
     <div className="py-8 sm:py-12">
@@ -117,6 +106,9 @@ export default function DistrictsDirectoryPage() {
             </div>
           ))}
         </div>
+
+        {/* Bilingual Zone-Grouped Internal Links for All 18 Riyadh Districts */}
+        <RiyadhDistrictLinks className="mb-14" />
 
         {/* Bottom Fast Booking Support */}
         <div className="bg-gradient-to-r from-brand-navy-dark via-brand-navy to-slate-900 rounded-3xl p-8 sm:p-10 text-white text-center space-y-5 shadow-xl">

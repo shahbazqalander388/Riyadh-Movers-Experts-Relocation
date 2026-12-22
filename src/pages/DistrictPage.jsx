@@ -18,7 +18,7 @@ import {
   Navigation,
 } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
-import { getDistrictBySlug, districtsList } from '../data/districtsData';
+import { getDistrictBySlug, riyadhDistricts as districtsList } from '../data/riyadhDistricts';
 import { companyInfo } from '../data/companyInfo';
 import { images } from '../data/images';
 import Breadcrumbs from '../components/Breadcrumbs';
@@ -29,8 +29,8 @@ import CallButton from '../components/CallButton';
 
 export default function DistrictPage() {
   const { slug } = useParams();
-  const { isArabic, getLocalizedPath } = useLanguage();
-  const ArrowIcon = isArabic ? ArrowLeft : ArrowRight;
+  const { lang, isArabic, isUrdu, getLocalizedPath } = useLanguage();
+  const ArrowIcon = isArabic || isUrdu ? ArrowLeft : ArrowRight;
 
   const district = getDistrictBySlug(slug);
 
@@ -39,7 +39,7 @@ export default function DistrictPage() {
     return <Navigate to={getLocalizedPath('/districts')} replace />;
   }
 
-  const currentLang = isArabic ? 'ar' : 'en';
+  const currentLang = lang === 'ar' ? 'ar' : lang === 'ur' ? 'ur' : 'en';
   const districtName = district.name[currentLang];
   const districtZone = district.zone[currentLang];
   const dispatchTime = district.dispatchTime[currentLang];
@@ -61,10 +61,10 @@ export default function DistrictPage() {
     '@type': 'FAQPage',
     mainEntity: district.faqs.map((faq) => ({
       '@type': 'Question',
-      name: isArabic ? faq.qAr : faq.qEn,
+      name: currentLang === 'ar' ? faq.qAr : currentLang === 'ur' ? (faq.qUr || faq.qEn) : faq.qEn,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: isArabic ? faq.aAr : faq.aEn,
+        text: currentLang === 'ar' ? faq.aAr : currentLang === 'ur' ? (faq.aUr || faq.aEn) : faq.aEn,
       },
     })),
   };
@@ -98,8 +98,8 @@ export default function DistrictPage() {
 
   // Accordion formatted FAQs
   const formattedFaqs = district.faqs.map((f) => ({
-    q: isArabic ? f.qAr : f.qEn,
-    a: isArabic ? f.aAr : f.aEn,
+    q: currentLang === 'ar' ? f.qAr : currentLang === 'ur' ? (f.qUr || f.qEn) : f.qEn,
+    a: currentLang === 'ar' ? f.aAr : currentLang === 'ur' ? (f.aUr || f.aEn) : f.aEn,
   }));
 
   // Key services tailored to district
@@ -144,9 +144,11 @@ export default function DistrictPage() {
       <SEOHead
         title={pageTitle}
         description={pageDescription}
+        keywords={district.keywords?.[currentLang] || district.keywords?.en}
         image={images.servicesBanner}
         schema={[districtFaqSchema, districtServiceSchema]}
         breadcrumbs={breadcrumbData}
+        district={district}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
